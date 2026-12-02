@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14283b"><link rel="manifest" href="manifest.webmanifest">
+<title>CAR SALES ASSIST</title>
+<style>
+:root{--navy:#14283b;--blue:#244760;--bg:#f3f5f7;--line:#e2e7eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#17212b}
+header{background:var(--navy);color:white;padding:22px 18px 18px}header small{opacity:.75}h1{font-size:20px;margin:5px 0}main{max-width:760px;margin:auto;padding:14px}
+nav{display:flex;gap:8px;overflow:auto;margin-bottom:14px}button,.tab{border:0;border-radius:10px;padding:11px 14px;background:#e2e8ee;color:#1b3448;font-weight:600;cursor:pointer}.tab.active,button.primary{background:var(--blue);color:white}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #14283b0a}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd5dc;border-radius:9px;font:inherit;margin:5px 0 10px;background:white}
+label{font-size:13px;font-weight:650;color:#40515f} .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.muted{color:#687784;font-size:13px}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#edf2f6;font-size:12px}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item strong{display:block}
+textarea{min-height:78px} .hidden{display:none}
+</style></head>
+<body>
+<header><small>YOUR DAILY SALES PARTNER</small><h1>CAR SALES ASSIST</h1><div class="muted" style="color:#c9d5df">顧客管理と営業活動を、もっとスマートに。</div></header>
+<main>
+<nav><button class="tab active" data-page="home">ホーム</button><button class="tab" data-page="customers">顧客管理</button><button class="tab" data-page="tasks">タスク</button><button class="tab" data-page="tools">営業ツール</button></nav>
+<section id="home">
+<div class="card"><h2>今日の営業ダッシュボード</h2><div class="grid"><div><div class="muted">登録顧客</div><h2 id="countCustomers">0</h2></div><div><div class="muted">対応タスク</div><h2 id="countTasks">0</h2></div></div><p class="muted">※このテスト版のデータは、この端末のブラウザ内に保存されます。</p></div>
+<div class="card"><h3>次に対応するお客様</h3><div id="priorityList" class="muted">顧客を登録すると、次回連絡予定が表示されます。</div></div>
+</section>
+<section id="customers" class="hidden">
+<div class="card"><h2>顧客を登録</h2>
+<label>お客様の識別名（テストでは仮名推奨）</label><input id="cname" placeholder="例：A様">
+<div class="grid"><div><label>ステータス</label><select id="cstatus"><option>促進中</option><option>成約済み</option></select></div><div><label>ランク</label><select id="crank"><option>A</option><option>B</option><option>C</option></select></div></div>
+<label>検討車種</label><input id="ccar" placeholder="例：カローラクロス">
+<label>次回連絡予定</label><input id="cdate" type="date">
+<label>商談メモ・対応事項</label><textarea id="cnote" placeholder="要望、次回提案など"></textarea>
+<button class="primary" onclick="addCustomer()">顧客を保存</button></div>
+<div class="card"><h3>顧客一覧</h3><div id="customerList"></div></div>
+</section>
+<section id="tasks" class="hidden">
+<div class="card"><h2>タスクを追加</h2><label>タスク内容</label><input id="tname" placeholder="例：見積もりを送付">
+<label>期限</label><input id="tdate" type="date"><button class="primary" onclick="addTask()">タスクを保存</button></div>
+<div class="card"><h3>タスク一覧</h3><div id="taskList"></div></div>
+</section>
+<section id="tools" class="hidden">
+<div class="card"><h2>ローン概算計算</h2><label>借入額（円）</label><input id="principal" type="number" value="3000000">
+<div class="grid"><div><label>年利（%）</label><input id="rate" type="number" step=".1" value="4.9"></div><div><label>返済回数（月）</label><input id="months" type="number" value="60"></div></div>
+<button class="primary" onclick="calcLoan()">月々の支払額を計算</button><h2 id="loanResult">—</h2><p class="muted">概算です。実際の契約条件・手数料・ボーナス払い等は反映していません。</p></div>
+<div class="card"><h2>AI営業サポート（準備中）</h2><p>AI接続前のテスト画面です。実際のAI回答はまだ行いません。</p><label>相談内容</label><textarea id="aiPrompt" placeholder="例：銀行ローン希望のお客様への提案方法"></textarea><button onclick="demoAI()">相談例を見る</button><p id="aiAnswer" class="muted"></p></div>
+<div class="card"><h3>データのバックアップ</h3><button onclick="backup()">バックアップを書き出す</button><label>バックアップから復元</label><input type="file" id="restoreFile" accept="application/json"><button onclick="restore()">復元する</button></div>
+</section>
+<p class="muted">テスト版：実顧客の氏名・連絡先・契約情報は入力しないでください。クラウド同期、ログイン、AI接続、一般公開は未実装です。</p>
+</main>
+<script>
+let customers=JSON.parse(localStorage.getItem('csa_customers')||'[]'),tasks=JSON.parse(localStorage.getItem('csa_tasks')||'[]');
+function save(){localStorage.setItem('csa_customers',JSON.stringify(customers));localStorage.setItem('csa_tasks',JSON.stringify(tasks));render()}
+function show(page){document.querySelectorAll('section').forEach(x=>x.classList.add('hidden'));document.getElementById(page).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.page===page))}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.page));
+function addCustomer(){let name=cname.value.trim();if(!name)return alert('識別名を入力してください');customers.push({id:Date.now(),name,status:cstatus.value,rank:crank.value,car:ccar.value,date:cdate.value,note:cnote.value});['cname','ccar','cdate','cnote'].forEach(id=>document.getElementById(id).value='');save()}
+function addTask(){if(!tname.value.trim())return alert('タスク内容を入力してください');tasks.push({id:Date.now(),name:tname.value,date:tdate.value,done:false});tname.value='';tdate.value='';save()}
+function render(){countCustomers.textContent=customers.length;countTasks.textContent=tasks.filter(t=>!t.done).length;
+customerList.innerHTML=customers.length?customers.slice().sort((a,b)=>a.rank.localeCompare(b.rank)).map(c=>`<div class="item"><strong>${esc(c.name)} <span class="pill">${esc(c.status)} / ${esc(c.rank)}ランク</span></strong><span class="muted">${esc(c.car||'車種未入力')}・次回連絡：${esc(c.date||'未設定')}</span><p>${esc(c.note||'')}</p><button onclick="delCustomer(${c.id})">削除</button></div>`).join(''):'<p class="muted">登録顧客はまだいません。</p>';
+taskList.innerHTML=tasks.length?tasks.map(t=>`<div class="item"><strong>${esc(t.name)}</strong><span class="muted">期限：${esc(t.date||'未設定')} ${t.done?'・完了':''}</span><p><button onclick="toggleTask(${t.id})">${t.done?'未完了に戻す':'完了にする'}</button> <button onclick="delTask(${t.id})">削除</button></p></div>`).join(''):'<p class="muted">タスクはありません。</p>';
+let p=customers.filter(c=>c.date).sort((a,b)=>a.date.localeCompare(b.date));priorityList.innerHTML=p.length?p.slice(0,5).map(c=>`<div class="item"><strong>${esc(c.name)}（${esc(c.rank)}ランク）</strong><span class="muted">${esc(c.date)} / ${esc(c.car)}</span></div>`).join(''):'次回連絡予定を登録すると、ここに表示されます。'}
+function delCustomer(id){if(confirm('この顧客を削除しますか？')){customers=customers.filter(x=>x.id!==id);save()}}
+function toggleTask(id){tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);save()}
+function delTask(id){tasks=tasks.filter(t=>t.id!==id);save()}
+function calcLoan(){let p=+principal.value,r=+rate.value/1200,n=+months.value;if(p<=0||n<=0)return alert('金額と回数を確認してください');let m=r===0?p/n:p*r/(1-Math.pow(1+r,-n));loanResult.textContent='月々 約'+Math.round(m).toLocaleString()+'円'}
+function demoAI(){aiAnswer.textContent='AI接続はまだ設定されていません。公開版では、個人情報を除いた相談内容を安全なサーバー経由でAIに送信する設計にします。'}
+function backup(){let blob=new Blob([JSON.stringify({customers,tasks},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='car-sales-assist-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function restore(){let f=restoreFile.files[0];if(!f)return alert('バックアップファイルを選択してください');let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);customers=d.customers||[];tasks=d.tasks||[];save();alert('復元しました')}catch(e){alert('ファイルを読み込めませんでした')}};r.readAsText(f)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
