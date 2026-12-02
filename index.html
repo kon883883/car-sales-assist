@@ -1,72 +1,43 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#14283b"><link rel="manifest" href="manifest.webmanifest">
-<title>CAR SALES ASSIST</title>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14283b"><link rel="manifest" href="manifest.webmanifest"><title>CAR SALES ASSIST</title>
 <style>
-:root{--navy:#14283b;--blue:#244760;--bg:#f3f5f7;--line:#e2e7eb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#17212b}
-header{background:var(--navy);color:white;padding:22px 18px 18px}header small{opacity:.75}h1{font-size:20px;margin:5px 0}main{max-width:760px;margin:auto;padding:14px}
-nav{display:flex;gap:8px;overflow:auto;margin-bottom:14px}button,.tab{border:0;border-radius:10px;padding:11px 14px;background:#e2e8ee;color:#1b3448;font-weight:600;cursor:pointer}.tab.active,button.primary{background:var(--blue);color:white}
-.card{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #14283b0a}
-input,select,textarea{width:100%;padding:12px;border:1px solid #ccd5dc;border-radius:9px;font:inherit;margin:5px 0 10px;background:white}
-label{font-size:13px;font-weight:650;color:#40515f} .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.muted{color:#687784;font-size:13px}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#edf2f6;font-size:12px}
-.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item strong{display:block}
-textarea{min-height:78px} .hidden{display:none}
-</style></head>
-<body>
-<header><small>YOUR DAILY SALES PARTNER</small><h1>CAR SALES ASSIST</h1><div class="muted" style="color:#c9d5df">顧客管理と営業活動を、もっとスマートに。</div></header>
-<main>
-<nav><button class="tab active" data-page="home">ホーム</button><button class="tab" data-page="customers">顧客管理</button><button class="tab" data-page="tasks">タスク</button><button class="tab" data-page="tools">営業ツール</button></nav>
-<section id="home">
-<div class="card"><h2>今日の営業ダッシュボード</h2><div class="grid"><div><div class="muted">登録顧客</div><h2 id="countCustomers">0</h2></div><div><div class="muted">対応タスク</div><h2 id="countTasks">0</h2></div></div><p class="muted">※このテスト版のデータは、この端末のブラウザ内に保存されます。</p></div>
-<div class="card"><h3>次に対応するお客様</h3><div id="priorityList" class="muted">顧客を登録すると、次回連絡予定が表示されます。</div></div>
-</section>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#17212b;font-family:-apple-system,BlinkMacSystemFont,sans-serif}header{background:#14283b;color:#fff;padding:22px 18px}header small{color:#c8d5df}h1{font-size:21px;margin:5px 0}main{max-width:760px;margin:auto;padding:14px}nav{display:flex;gap:8px;margin-bottom:14px;overflow:auto}.tab,button{border:0;border-radius:10px;padding:12px 14px;background:#e2e8ee;color:#20384b;font-weight:700}.tab{white-space:nowrap}.tab.active,button.primary{background:#29465e;color:white}.card{background:white;border:1px solid #e1e7ec;border-radius:16px;padding:16px;margin:11px 0}.clickcard{cursor:pointer}.clickcard:active{transform:scale(.995);background:#f9fbfc}h2{font-size:20px;margin:4px 0 14px}h3{font-size:17px;margin:2px 0 12px}label{display:block;font-size:13px;font-weight:700;color:#465866;margin-top:8px}input,select,textarea{width:100%;border:1px solid #cbd5dd;border-radius:9px;padding:12px;margin:5px 0 8px;font:inherit;background:white}textarea{min-height:76px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hidden{display:none}.muted{color:#687784;font-size:13px}.pill{font-size:12px;background:#edf2f6;border-radius:20px;padding:4px 8px}.item{padding:12px 0;border-bottom:1px solid #e1e7ec}.item:last-child{border:0}.stat{font-size:28px;font-weight:800}.note{background:#f5f7f9;border-radius:10px;padding:11px;color:#5d6b77;font-size:12px;line-height:1.6}.detailrow{padding:10px 0;border-bottom:1px solid #edf0f2}.detailrow b{display:block;font-size:12px;color:#687784;margin-bottom:4px}.back{margin-bottom:12px}
+</style></head><body>
+<header><small>YOUR DAILY SALES PARTNER</small><h1>CAR SALES ASSIST</h1><div style="color:#c8d5df;font-size:13px">顧客管理と営業活動を、もっとスマートに。</div></header><main>
+<nav><button class="tab active" data-page="home">ホーム</button><button class="tab" data-page="customers">顧客管理</button><button class="tab" data-page="loan">ローン試算</button></nav>
+<section id="home"><div class="card"><h2>営業ダッシュボード</h2><div class="grid"><div><div class="muted">促進中のお客様</div><div class="stat" id="activeCount">0</div></div><div><div class="muted">成約済みのお客様</div><div class="stat" id="closedCount">0</div></div></div></div><div class="card"><h3>次回連絡予定（促進中）</h3><div id="upcoming" class="muted">促進中のお客様を登録すると表示されます。</div></div><div class="note">テスト版です。データはこの端末のブラウザ内に保存されます。実際のお客様の個人情報は入力せず、架空データでお試しください。</div></section>
 <section id="customers" class="hidden">
-<div class="card"><h2>顧客を登録</h2>
-<label>お客様の識別名（テストでは仮名推奨）</label><input id="cname" placeholder="例：A様">
-<div class="grid"><div><label>ステータス</label><select id="cstatus"><option>促進中</option><option>成約済み</option></select></div><div><label>ランク</label><select id="crank"><option>A</option><option>B</option><option>C</option></select></div></div>
-<label>検討車種</label><input id="ccar" placeholder="例：カローラクロス">
-<label>次回連絡予定</label><input id="cdate" type="date">
-<label>商談メモ・対応事項</label><textarea id="cnote" placeholder="要望、次回提案など"></textarea>
-<button class="primary" onclick="addCustomer()">顧客を保存</button></div>
-<div class="card"><h3>顧客一覧</h3><div id="customerList"></div></div>
-</section>
-<section id="tasks" class="hidden">
-<div class="card"><h2>タスクを追加</h2><label>タスク内容</label><input id="tname" placeholder="例：見積もりを送付">
-<label>期限</label><input id="tdate" type="date"><button class="primary" onclick="addTask()">タスクを保存</button></div>
-<div class="card"><h3>タスク一覧</h3><div id="taskList"></div></div>
-</section>
-<section id="tools" class="hidden">
-<div class="card"><h2>ローン概算計算</h2><label>借入額（円）</label><input id="principal" type="number" value="3000000">
-<div class="grid"><div><label>年利（%）</label><input id="rate" type="number" step=".1" value="4.9"></div><div><label>返済回数（月）</label><input id="months" type="number" value="60"></div></div>
-<button class="primary" onclick="calcLoan()">月々の支払額を計算</button><h2 id="loanResult">—</h2><p class="muted">概算です。実際の契約条件・手数料・ボーナス払い等は反映していません。</p></div>
-<div class="card"><h2>AI営業サポート（準備中）</h2><p>AI接続前のテスト画面です。実際のAI回答はまだ行いません。</p><label>相談内容</label><textarea id="aiPrompt" placeholder="例：銀行ローン希望のお客様への提案方法"></textarea><button onclick="demoAI()">相談例を見る</button><p id="aiAnswer" class="muted"></p></div>
-<div class="card"><h3>データのバックアップ</h3><button onclick="backup()">バックアップを書き出す</button><label>バックアップから復元</label><input type="file" id="restoreFile" accept="application/json"><button onclick="restore()">復元する</button></div>
-</section>
-<p class="muted">テスト版：実顧客の氏名・連絡先・契約情報は入力しないでください。クラウド同期、ログイン、AI接続、一般公開は未実装です。</p>
-</main>
+<div class="card"><h2>促進中のお客様を登録</h2><label>お客様の識別名（仮名推奨）</label><input id="aName" placeholder="例：A様"><label>ランク</label><select id="aRank"><option>A</option><option>B</option><option>C</option></select><label>検討車種</label><input id="aCar" placeholder="例：カローラクロス"><div class="grid"><div><label>購入希望時期</label><input id="aWhen" placeholder="例：3か月以内"></div><div><label>次回アプローチ予定</label><input id="aDate" type="date"></div></div><label>商談状況・次回提案内容</label><textarea id="aNote" placeholder="例：見積もり提出済み。家族と相談中"></textarea>
+<h3>保険情報（任意）</h3><label>保険会社</label><input id="aInsurer" placeholder="例：〇〇損保"><div class="grid"><div><label>保険種類</label><select id="aInsType"><option value="">未設定</option><option>自動車保険</option><option>火災保険</option><option>生命保険</option><option>その他</option></select></div><div><label>満期・更新日</label><input id="aInsDate" type="date"></div></div><label>保険メモ</label><input id="aInsNote" placeholder="例：車両入替の案内予定">
+<button class="primary" onclick="addActive()">促進中として登録</button></div>
+<div class="card"><h2>成約済みのお客様を登録</h2><label>お客様の識別名（仮名推奨）</label><input id="cName" placeholder="例：B様"><label>成約車種</label><input id="cCar" placeholder="例：プリウス"><div class="grid"><div><label>下取り車</label><input id="cTrade" placeholder="例：アクア"></div><div><label>ローン種類</label><select id="cLoan"><option>現金</option><option>通常ローン</option><option>残価設定ローン</option><option>その他</option></select></div></div><label>納車予定日</label><input id="cDelivery" type="date"><label>約束事・対応事項</label><textarea id="cNote" placeholder="例：用品追加確認、必要書類の回収"></textarea>
+<h3>保険情報（任意）</h3><label>保険会社</label><input id="cInsurer" placeholder="例：〇〇損保"><div class="grid"><div><label>保険種類</label><select id="cInsType"><option value="">未設定</option><option>自動車保険</option><option>火災保険</option><option>生命保険</option><option>その他</option></select></div><div><label>満期・更新日</label><input id="cInsDate" type="date"></div></div><label>保険メモ</label><input id="cInsNote" placeholder="例：車両入替手続き済み">
+<button class="primary" onclick="addClosed()">成約済みとして登録</button></div>
+<div class="card"><h2>促進中のお客様一覧</h2><div id="activeList" class="muted">登録はまだありません。</div></div><div class="card"><h2>成約済みのお客様一覧</h2><div id="closedList" class="muted">登録はまだありません。</div></div></section>
+<section id="detail" class="hidden"><button class="back" onclick="backToCustomers()">← 顧客一覧に戻る</button><div class="card"><div id="detailContent"></div></div></section>
+<section id="loan" class="hidden"><div class="card"><h2>ローン試算（残価・ボーナス対応）</h2><label>車両価格（円）</label><input id="price" type="number" value="3500000"><label>頭金（円）</label><input id="down" type="number" value="500000"><div class="grid"><div><label>実質年率（%）</label><input id="apr" type="number" step=".01" value="4.9"></div><div><label>支払回数（月）</label><input id="term" type="number" value="60"></div></div><label>最終回支払額・残価（円）</label><input id="balloon" type="number" value="1400000"><h3>ボーナス払い</h3><label>ボーナス月加算額（1回あたり・円）</label><input id="bonus" type="number" value="0"><div class="grid"><div><label>ボーナス回数</label><select id="bonusFreq"><option value="2">年2回（6か月ごと）</option><option value="1">年1回（12か月ごと）</option></select></div><div><label>初回ボーナス月</label><select id="bonusFirst"><option value="6">6か月目</option><option value="12">12か月目</option></select></div></div><div class="note">ボーナス加算は設定した月に通常月額とは別に支払う想定の概算です。残価は最終回に支払う金額として扱います。実際の契約条件、初回月、ボーナス月、手数料、各社独自の計算方法とは異なる場合があります。</div><button class="primary" onclick="calc()">月々の支払額を計算</button><div class="card"><div class="muted">通常月の概算支払額</div><div class="stat" id="monthly">—</div><p id="details" class="muted">入力して計算してください。</p></div></div></section>
 <script>
-let customers=JSON.parse(localStorage.getItem('csa_customers')||'[]'),tasks=JSON.parse(localStorage.getItem('csa_tasks')||'[]');
-function save(){localStorage.setItem('csa_customers',JSON.stringify(customers));localStorage.setItem('csa_tasks',JSON.stringify(tasks));render()}
-function show(page){document.querySelectorAll('section').forEach(x=>x.classList.add('hidden'));document.getElementById(page).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.page===page))}
+let customers=JSON.parse(localStorage.getItem('csa_customers_v3')||'[]'),selectedId=null;
+const $=id=>document.getElementById(id);
+function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function save(){localStorage.setItem('csa_customers_v3',JSON.stringify(customers));render()}
+function show(page){document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));$(page).classList.remove('hidden');document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===page))}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.page));
-function addCustomer(){let name=cname.value.trim();if(!name)return alert('識別名を入力してください');customers.push({id:Date.now(),name,status:cstatus.value,rank:crank.value,car:ccar.value,date:cdate.value,note:cnote.value});['cname','ccar','cdate','cnote'].forEach(id=>document.getElementById(id).value='');save()}
-function addTask(){if(!tname.value.trim())return alert('タスク内容を入力してください');tasks.push({id:Date.now(),name:tname.value,date:tdate.value,done:false});tname.value='';tdate.value='';save()}
-function render(){countCustomers.textContent=customers.length;countTasks.textContent=tasks.filter(t=>!t.done).length;
-customerList.innerHTML=customers.length?customers.slice().sort((a,b)=>a.rank.localeCompare(b.rank)).map(c=>`<div class="item"><strong>${esc(c.name)} <span class="pill">${esc(c.status)} / ${esc(c.rank)}ランク</span></strong><span class="muted">${esc(c.car||'車種未入力')}・次回連絡：${esc(c.date||'未設定')}</span><p>${esc(c.note||'')}</p><button onclick="delCustomer(${c.id})">削除</button></div>`).join(''):'<p class="muted">登録顧客はまだいません。</p>';
-taskList.innerHTML=tasks.length?tasks.map(t=>`<div class="item"><strong>${esc(t.name)}</strong><span class="muted">期限：${esc(t.date||'未設定')} ${t.done?'・完了':''}</span><p><button onclick="toggleTask(${t.id})">${t.done?'未完了に戻す':'完了にする'}</button> <button onclick="delTask(${t.id})">削除</button></p></div>`).join(''):'<p class="muted">タスクはありません。</p>';
-let p=customers.filter(c=>c.date).sort((a,b)=>a.date.localeCompare(b.date));priorityList.innerHTML=p.length?p.slice(0,5).map(c=>`<div class="item"><strong>${esc(c.name)}（${esc(c.rank)}ランク）</strong><span class="muted">${esc(c.date)} / ${esc(c.car)}</span></div>`).join(''):'次回連絡予定を登録すると、ここに表示されます。'}
-function delCustomer(id){if(confirm('この顧客を削除しますか？')){customers=customers.filter(x=>x.id!==id);save()}}
-function toggleTask(id){tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);save()}
-function delTask(id){tasks=tasks.filter(t=>t.id!==id);save()}
-function calcLoan(){let p=+principal.value,r=+rate.value/1200,n=+months.value;if(p<=0||n<=0)return alert('金額と回数を確認してください');let m=r===0?p/n:p*r/(1-Math.pow(1+r,-n));loanResult.textContent='月々 約'+Math.round(m).toLocaleString()+'円'}
-function demoAI(){aiAnswer.textContent='AI接続はまだ設定されていません。公開版では、個人情報を除いた相談内容を安全なサーバー経由でAIに送信する設計にします。'}
-function backup(){let blob=new Blob([JSON.stringify({customers,tasks},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='car-sales-assist-backup.json';a.click();URL.revokeObjectURL(a.href)}
-function restore(){let f=restoreFile.files[0];if(!f)return alert('バックアップファイルを選択してください');let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);customers=d.customers||[];tasks=d.tasks||[];save();alert('復元しました')}catch(e){alert('ファイルを読み込めませんでした')}};r.readAsText(f)}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-render();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
+function addActive(){let name=$('aName').value.trim();if(!name)return alert('識別名を入力してください');customers.push({id:Date.now(),type:'active',name,rank:$('aRank').value,car:$('aCar').value,when:$('aWhen').value,date:$('aDate').value,note:$('aNote').value,insurer:$('aInsurer').value,insType:$('aInsType').value,insDate:$('aInsDate').value,insNote:$('aInsNote').value});['aName','aCar','aWhen','aDate','aNote','aInsurer','aInsDate','aInsNote'].forEach(x=>$(x).value='');$('aInsType').value='';save();alert('促進中として登録しました')}
+function addClosed(){let name=$('cName').value.trim();if(!name)return alert('識別名を入力してください');customers.push({id:Date.now(),type:'closed',name,car:$('cCar').value,trade:$('cTrade').value,loan:$('cLoan').value,delivery:$('cDelivery').value,note:$('cNote').value,insurer:$('cInsurer').value,insType:$('cInsType').value,insDate:$('cInsDate').value,insNote:$('cInsNote').value});['cName','cCar','cTrade','cDelivery','cNote','cInsurer','cInsDate','cInsNote'].forEach(x=>$(x).value='');$('cLoan').value='現金';$('cInsType').value='';save();alert('成約済みとして登録しました')}
+function removeCustomer(id){if(confirm('このお客様を削除しますか？')){customers=customers.filter(x=>x.id!==id);save();show('customers')}}
+function openDetail(id){selectedId=id;let x=customers.find(c=>c.id===id);if(!x)return;let row=(label,val)=>`<div class="detailrow"><b>${label}</b>${esc(val||'未登録')}</div>`;let insurance=row('保険会社',x.insurer)+row('保険種類',x.insType)+row('満期・更新日',x.insDate)+row('保険メモ',x.insNote);
+let common=row('お客様',x.name)+row('区分',x.type==='active'?'促進中':'成約済み')+row('車種',x.car);
+let extra=x.type==='active'?row('ランク',x.rank)+row('購入希望時期',x.when)+row('次回アプローチ予定',x.date)+row('商談状況・次回提案',x.note):row('下取り車',x.trade)+row('ローン種類',x.loan)+row('納車予定日',x.delivery)+row('約束事・対応事項',x.note);
+$('detailContent').innerHTML=`<h2>${esc(x.name)} の詳細</h2>${common}${extra}<h3 style="margin-top:18px">保険情報</h3>${insurance}<button style="margin-top:16px" onclick="removeCustomer(${x.id})">この顧客を削除</button>`;show('detail')}
+function backToCustomers(){show('customers')}
+function render(){let a=customers.filter(x=>x.type==='active'),c=customers.filter(x=>x.type==='closed');$('activeCount').textContent=a.length;$('closedCount').textContent=c.length;
+let card=x=>`<div class="item clickcard" role="button" onclick="openDetail(${x.id})"><b>${esc(x.name)} <span class="pill">${x.type==='active'?esc(x.rank)+'ランク':'成約済み'}</span></b><div class="muted">${esc(x.car)} ・${x.type==='active'?'次回連絡：'+esc(x.date||'未設定'):'納車予定：'+esc(x.delivery||'未設定')}</div><div class="muted">タップして詳細を見る ›</div></div>`;
+$('activeList').innerHTML=a.length?a.slice().sort((x,y)=>x.rank.localeCompare(y.rank)).map(card).join(''):'登録はまだありません。';$('closedList').innerHTML=c.length?c.map(card).join(''):'登録はまだありません。';let due=a.filter(x=>x.date).sort((x,y)=>x.date.localeCompare(y.date));$('upcoming').innerHTML=due.length?due.slice(0,5).map(x=>`<div class="item"><b>${esc(x.name)}（${esc(x.rank)}ランク）</b><div class="muted">${esc(x.date)} ・ ${esc(x.car)}</div></div>`).join(''):'次回連絡予定を登録すると表示されます。'}
+function calc(){let p=+$('price').value,d=+$('down').value,apr=+$('apr').value,n=+$('term').value,f=+$('balloon').value,b=+$('bonus').value,freq=+$('bonusFreq').value,first=+$('bonusFirst').value,principal=p-d,r=apr/1200;if(p<=0||d<0||d>p||n<=0||apr<0||f<0||f>principal||b<0||first>n){alert('入力内容を確認してください');return}
+let pvBonus=0,bonusCount=0;for(let m=first;m<=n;m+=12/freq){pvBonus+=b/Math.pow(1+r,m);bonusCount++}
+let pvBalloon=f/Math.pow(1+r,n),annuity=0;for(let m=1;m<=n;m++)annuity+=1/Math.pow(1+r,m);
+let monthly=(principal-pvBonus-pvBalloon)/annuity;if(r===0)monthly=(principal-b*bonusCount-f)/n;
+if(monthly<0||!Number.isFinite(monthly)){alert('ボーナス額・残価が大きすぎる可能性があります。入力を確認してください');return}
+$('monthly').textContent=Math.round(monthly).toLocaleString()+'円';let total=d+monthly*n+b*bonusCount+f;$('details').textContent=`借入元金 ${principal.toLocaleString()}円 ／ ボーナス ${b.toLocaleString()}円×${bonusCount}回 ／ 最終回残価 ${f.toLocaleString()}円 ／ 総支払概算 ${Math.round(total).toLocaleString()}円（頭金含む）`}
+render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></main></body></html>
